@@ -1,0 +1,18 @@
+# CI shim — calls the shared org-level reusable workflow.
+# To update the pinned SHA, run: scripts/pin-actions.sh
+# Then commit the updated sha below.
+
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    uses: albttx/.github/.github/workflows/ci.yml@3337c0afc627984e3b0ea92f6d969fd48b75f2bb
+    with:
+      language: node
+      node_version: '22'
+    secrets:
+      GOPRIVATE_TOKEN: ${{ secrets.GOPRIVATE_TOKEN }}

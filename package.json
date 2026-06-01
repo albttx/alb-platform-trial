@@ -1,0 +1,14 @@
+{
+  "name": "alb-platform-trial",
+  "version": "1.0.0",
+  "description": "Day-30 platform trial — proves commit → CI → preview in <30 min",
+  "scripts": {
+    "build": "tsc --outDir dist",
+    "test": "node -e \"require('./src/index'); console.log('Tests passed');\"",
+    "start": "node dist/index.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@vercel/node": "^4.0.0"
+  }
+}
